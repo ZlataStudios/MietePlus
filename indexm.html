@@ -78,6 +78,7 @@ button{font-family:inherit}
 .lcdBrand{color:#b83268;font-weight:900;font-size:13px;text-align:right}
 .lcdDots{display:flex;gap:16px;justify-content:center}
 .lcdDots span{width:6px;height:6px;border-radius:50%;background:#2c3338}
+.lcdDots span:nth-child(2){background:#16a34a;box-shadow:0 0 5px rgba(34,197,94,.65)}
 .lcdDots span:first-child{animation:lcdActivity 3s ease-in-out infinite}
 @keyframes lcdActivity{0%,90%,100%{opacity:1}93%,97%{opacity:.15}}
 @media(prefers-reduced-motion:reduce){.lcdDots span:first-child{animation:none}}
