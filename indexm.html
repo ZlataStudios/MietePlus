@@ -89,10 +89,10 @@ button{font-family:inherit}
 .mimp{position:absolute;right:16px;top:10px;color:#a0b0c7;font-weight:850;font-size:10px;text-align:right}
 .odoRow{display:flex;align-items:center;gap:6px;margin-top:6px}
 .odo{display:flex;gap:2px;background:#0a0a0a;border:4px solid #627897;border-radius:10px;padding:5px 4px;box-shadow:inset 0 3px 12px rgba(0,0,0,.9),inset 0 -2px 6px rgba(255,255,255,.04)}
-.wheel{position:relative;width:36px;height:52px;display:grid;place-items:center;background:linear-gradient(180deg,#0a0a0a 0%,#1e1e1e 18%,#2c2c2c 42%,#1c1c1c 58%,#0a0a0a 82%,#050505 100%);border:1px solid #000;border-radius:7px;box-shadow:inset 1px 0 0 rgba(255,255,255,.06),inset -1px 0 0 rgba(0,0,0,.6),inset 0 2px 4px rgba(0,0,0,.5),inset 0 -2px 4px rgba(0,0,0,.5)}
-.wheel::before{content:'';position:absolute;left:0;right:0;top:0;height:14px;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent);border-radius:6px 6px 0 0;pointer-events:none}
-.wheel::after{content:'';position:absolute;left:0;right:0;bottom:0;height:14px;background:linear-gradient(0deg,rgba(0,0,0,.55),transparent);border-radius:0 0 6px 6px;pointer-events:none}
-.wheel i{font-family:Georgia,'Times New Roman',serif;font-style:normal;color:#f4ecd8;font-size:36px;line-height:1;text-shadow:0 1px 0 rgba(0,0,0,.9),0 -1px 0 rgba(255,255,255,.05);letter-spacing:-.5px;position:relative;z-index:1}
+.wheel{overflow:hidden;perspective:160px;position:relative;width:36px;height:52px;display:grid;place-items:center;background:linear-gradient(180deg,#0a0a0a 0%,#1e1e1e 18%,#2c2c2c 42%,#1c1c1c 58%,#0a0a0a 82%,#050505 100%);border:1px solid #000;border-radius:7px;box-shadow:inset 1px 0 0 rgba(255,255,255,.06),inset -1px 0 0 rgba(0,0,0,.6),inset 0 2px 4px rgba(0,0,0,.5),inset 0 -2px 4px rgba(0,0,0,.5)}
+.wheel::before{z-index:3;content:'';position:absolute;left:0;right:0;top:0;height:14px;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent);border-radius:6px 6px 0 0;pointer-events:none}
+.wheel::after{z-index:3;content:'';position:absolute;left:0;right:0;bottom:0;height:14px;background:linear-gradient(0deg,rgba(0,0,0,.55),transparent);border-radius:0 0 6px 6px;pointer-events:none}
+.wheel i{display:block;position:absolute;top:50%;left:0;width:100%;text-align:center;transform-origin:50% 50%;backface-visibility:hidden;will-change:transform,opacity;font-family:Georgia,'Times New Roman',serif;font-style:normal;color:#f4ecd8;font-size:36px;line-height:1;text-shadow:0 1px 0 rgba(0,0,0,.9),0 -1px 0 rgba(255,255,255,.05);letter-spacing:-.5px;z-index:1}
 .wheel.dec{background:linear-gradient(180deg,#3b1a70 0%,#5b21b6 18%,#8b5cf6 42%,#6d34cf 58%,#3b1a70 82%,#2a1050 100%)}
 .wheel.dec i{font-size:30px;color:#f4ecd8}
 .ounit{border:3px solid #627897;border-radius:10px;color:#a7bad3;font-weight:900;font-size:15px;padding:8px 9px;background:linear-gradient(180deg,#2c3949,#1b2633)}
@@ -354,9 +354,31 @@ function unitFor(x){return x==='Wasser'?'m³':'kWh'}
 function isHeatSeason(){const m=new Date().getMonth();return m>=9||m<=2}
 
 function lcdHTML(id){return '<div class="lcd"><div class="lcdTop"><span>Three-phase Wohnkosten Energy Meter</span><span>Y ▣</span></div><div class="lcdScreen"><div class="lcdDigits" id="'+id+'">00000<span class="dec">.0000</span></div><div class="lcdUnit">€<br>live</div></div><div class="lcdBottom"><span>230V</span><span>50/60Hz</span><span class="lcdDots"><span></span><span></span><span></span></span><span class="lcdBrand">MIETE+</span></div></div>'}
-function odoHTML(id){const w='0000000'.split('').map((_,i)=>'<div class="wheel '+(i>4?'dec':'')+'"><i>0</i></div>').join('');return '<div class="meter"><div class="mlabel"><div class="mlogo">MIETE<span>+</span></div><div class="msub">Your home costs, live.</div><div class="mmodel">WOHNKOSTEN 1W-1-5/60</div><div class="mled"></div><div class="mimp">€/sec<br>LIVE</div><div class="mmade">Deine<br>Wohnkosten<br>Echtzeit.</div><div class="odoRow"><div class="odo" id="'+id+'">'+w+'</div><div class="ounit">€</div></div><div class="mmeta"><span>230V · 5(60)A · 50Hz</span><span>Month forecast</span></div></div></div>'}
+function odoHTML(id){const w='0000000'.split('').map((_,i)=>'<div class="wheel '+(i>4?'dec':'')+'"><i>0</i><i>1</i></div>').join('');return '<div class="meter"><div class="mlabel"><div class="mlogo">MIETE<span>+</span></div><div class="msub">Your home costs, live.</div><div class="mmodel">WOHNKOSTEN 1W-1-5/60</div><div class="mled"></div><div class="mimp">€/sec<br>LIVE</div><div class="mmade">Deine<br>Wohnkosten<br>Echtzeit.</div><div class="odoRow"><div class="odo" id="'+id+'">'+w+'</div><div class="ounit">€</div></div><div class="mmeta"><span>230V · 5(60)A · 50Hz</span><span>Month forecast</span></div></div></div>'}
 function formatLCD(v){const n=Math.max(0,v||0);const w=Math.floor(n).toString().padStart(5,'0').slice(-5);const d=Math.floor((n%1)*10000).toString().padStart(4,'0');return w+'<span class="dec">.'+d+'</span>'}
-function paintOdo(id,v){const e=el(id);if(!e)return;const s=Math.floor(v*100).toString().padStart(7,'0').slice(-7);[...e.children].forEach((c,i)=>c.querySelector('i').textContent=s[i])}
+const odoReducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+function paintOdo(id,v){
+ const e=el(id);if(!e)return;
+ const value=Math.max(0,Number.isFinite(v)?v*100:0);
+ [...e.children].forEach((wheel,i)=>{
+  const divisor=10**(6-i),raw=value/divisor,whole=Math.floor(raw);
+  // Higher wheels engage only as the preceding wheel approaches its rollover.
+  const part=raw-whole;
+  const phase=i===6?part:Math.max(0,Math.min(1,(part-.9)*10));
+  const f=odoReducedMotion.matches?0:phase;
+  const digit=whole%10,faces=wheel.querySelectorAll('i');
+  if(wheel.dataset.digit!==String(digit)){
+   faces[0].textContent=digit;faces[1].textContent=(digit+1)%10;
+   wheel.dataset.digit=String(digit);
+  }
+  const h=wheel.clientHeight||50;
+  faces.forEach((face,j)=>{
+   const offset=j-f,angle=offset*72;
+   face.style.transform='translateY(-50%) translateY('+(offset*h*.82)+'px) rotateX('+(-angle)+'deg) scale('+(1-Math.min(1,Math.abs(offset))*.12)+')';
+   face.style.opacity=String(Math.max(0,1-Math.abs(offset)*.38));
+  });
+ });
+}
 function renderMeters(){el('welcomeMeter').innerHTML=S.mode==='digital'?lcdHTML('demoLCD'):odoHTML('demoOdo');el('dashMeter').innerHTML=S.mode==='digital'?lcdHTML('liveLCD'):odoHTML('liveOdo')}
 function setMode(m){S.mode=m;el('modeSeg').classList.toggle('mode-meter',m==='meter');el('dBtn').classList.toggle('active',m==='digital');el('mBtn').classList.toggle('active',m==='meter');renderMeters();haptic('medium')}
 
