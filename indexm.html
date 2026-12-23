@@ -78,15 +78,15 @@ button{font-family:inherit}
 .lcdBrand{color:#b83268;font-weight:900;font-size:13px;text-align:right}
 .lcdDots{display:flex;gap:16px;justify-content:center}
 .lcdDots span{width:6px;height:6px;border-radius:50%;background:#2c3338}
-.meter{margin:14px 0 4px;background:linear-gradient(180deg,#f8f8f5,#dfe2df);border-radius:22px;padding:12px;box-shadow:inset 0 6px 12px rgba(255,255,255,.9),inset 0 -10px 20px rgba(0,0,0,.15),0 20px 50px rgba(0,0,0,.4)}
-.mlabel{position:relative;background:linear-gradient(180deg,#eef1ed,#d7dcd8);border:1px solid #c9d0ca;border-radius:14px;padding:12px 10px}
-.mlogo{font-style:italic;font-size:24px;font-weight:950;color:#657c9b;letter-spacing:-.06em}
+.meter{margin:14px 0 4px;background:linear-gradient(180deg,#222c38,#111821);border:1px solid #354354;border-radius:22px;padding:12px;box-shadow:inset 0 2px 6px rgba(255,255,255,.07),inset 0 -10px 20px rgba(0,0,0,.2),0 20px 50px rgba(0,0,0,.4)}
+.mlabel{position:relative;background:linear-gradient(180deg,#263241,#19232e);border:1px solid #39495b;border-radius:14px;padding:12px 10px}
+.mlogo{font-style:italic;font-size:24px;font-weight:950;color:#a7bad3;letter-spacing:-.06em}
 .mlogo span{color:#e28145}
-.msub{color:#657c9b;font-size:10px;margin:2px 0 8px 4px}
-.mmodel{font-size:14px;color:#516987;font-weight:900}
-.mmade{position:absolute;right:14px;top:44px;color:#65728b;font-weight:750;font-size:10px;line-height:1.1}
+.msub{color:#a7bad3;font-size:10px;margin:2px 0 8px 4px}
+.mmodel{font-size:14px;color:#a7bad3;font-weight:900}
+.mmade{position:absolute;right:14px;top:44px;color:#a0b0c7;font-weight:750;font-size:10px;line-height:1.1}
 .mled{position:absolute;right:78px;top:12px;width:15px;height:15px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffb0b0,#7e1e24 60%);box-shadow:0 0 0 3px #7e7778}
-.mimp{position:absolute;right:16px;top:10px;color:#65728b;font-weight:850;font-size:10px;text-align:right}
+.mimp{position:absolute;right:16px;top:10px;color:#a0b0c7;font-weight:850;font-size:10px;text-align:right}
 .odoRow{display:flex;align-items:center;gap:6px;margin-top:6px}
 .odo{display:flex;gap:2px;background:#0a0a0a;border:4px solid #627897;border-radius:10px;padding:5px 4px;box-shadow:inset 0 3px 12px rgba(0,0,0,.9),inset 0 -2px 6px rgba(255,255,255,.04)}
 .wheel{position:relative;width:36px;height:52px;display:grid;place-items:center;background:linear-gradient(180deg,#0a0a0a 0%,#1e1e1e 18%,#2c2c2c 42%,#1c1c1c 58%,#0a0a0a 82%,#050505 100%);border:1px solid #000;border-radius:7px;box-shadow:inset 1px 0 0 rgba(255,255,255,.06),inset -1px 0 0 rgba(0,0,0,.6),inset 0 2px 4px rgba(0,0,0,.5),inset 0 -2px 4px rgba(0,0,0,.5)}
@@ -95,8 +95,8 @@ button{font-family:inherit}
 .wheel i{font-family:Georgia,'Times New Roman',serif;font-style:normal;color:#f4ecd8;font-size:36px;line-height:1;text-shadow:0 1px 0 rgba(0,0,0,.9),0 -1px 0 rgba(255,255,255,.05);letter-spacing:-.5px;position:relative;z-index:1}
 .wheel.dec{background:linear-gradient(180deg,#3b1a70 0%,#5b21b6 18%,#8b5cf6 42%,#6d34cf 58%,#3b1a70 82%,#2a1050 100%)}
 .wheel.dec i{font-size:30px;color:#f4ecd8}
-.ounit{border:3px solid #627897;border-radius:10px;color:#516987;font-weight:900;font-size:15px;padding:8px 9px;background:linear-gradient(180deg,#f2f4f0,#dfe2df)}
-.mmeta{display:flex;justify-content:space-between;margin-top:8px;font-size:11px;color:#516987;font-weight:800}
+.ounit{border:3px solid #627897;border-radius:10px;color:#a7bad3;font-weight:900;font-size:15px;padding:8px 9px;background:linear-gradient(180deg,#2c3949,#1b2633)}
+.mmeta{display:flex;justify-content:space-between;margin-top:8px;font-size:11px;color:#a7bad3;font-weight:800}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .metric{padding:16px}
 .metric span{display:block;color:var(--muted);font-size:12px;margin-bottom:8px}
@@ -358,7 +358,7 @@ function odoHTML(id){const w='0000000'.split('').map((_,i)=>'<div class="wheel '
 function formatLCD(v){const n=Math.max(0,v||0);const w=Math.floor(n).toString().padStart(5,'0').slice(-5);const d=Math.floor((n%1)*10000).toString().padStart(4,'0');return w+'<span class="dec">.'+d+'</span>'}
 function paintOdo(id,v){const e=el(id);if(!e)return;const s=Math.floor(v*100).toString().padStart(7,'0').slice(-7);[...e.children].forEach((c,i)=>c.querySelector('i').textContent=s[i])}
 function renderMeters(){el('welcomeMeter').innerHTML=S.mode==='digital'?lcdHTML('demoLCD'):odoHTML('demoOdo');el('dashMeter').innerHTML=S.mode==='digital'?lcdHTML('liveLCD'):odoHTML('liveOdo')}
-function setMode(m){S.mode=m;el('modeSeg').classList.toggle('meter',m==='meter');el('dBtn').classList.toggle('active',m==='digital');el('mBtn').classList.toggle('active',m==='meter');renderMeters();haptic('medium')}
+function setMode(m){S.mode=m;el('modeSeg').classList.toggle('mode-meter',m==='meter');el('dBtn').classList.toggle('active',m==='digital');el('mBtn').classList.toggle('active',m==='meter');renderMeters();haptic('medium')}
 
 function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));el(id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));if(id==='dash')el('nDash').classList.add('active');if(id==='history')el('nHist').classList.add('active');if(id==='insights')el('nIns').classList.add('active');if(id==='calendar'){renderMiniCal()}if(id==='pro'){el('nPro').classList.add('active');renderPro()}render();haptic('light')}
 function setPeriod(p){S.period=p;[el('f1'),el('f7'),el('f30')].forEach(b=>b.classList.remove('active'));({1:el('f1'),7:el('f7'),30:el('f30')})[p].classList.add('active');el('filters').classList.remove('p7','p30');if(p!==1)el('filters').classList.add('p'+p);render();haptic('light')}
